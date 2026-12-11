@@ -1,0 +1,50 @@
+:root {
+  --blue: #0a1bb8;
+  --navy: #050a4a;
+  --bg: #02052e;
+  --gold: #ffcc33;
+  --red: #c8102e;
+  --green: #1f8a3c;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(ellipse at top, #0b1680 0%, var(--bg) 60%);
+  background-color: var(--bg);
+  color: #fff;
+  font-family: var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: 600 15px var(--body);
+  background: #2a3590;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #000;
+}
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+button:disabled { opacity: .4; cursor: default; }
+button.go { background: var(--green); }
+button.danger { background: var(--red); }
+button.big { font-size: 18px; padding: 14px 22px; }
+button.sm { font-size: 13px; padding: 5px 9px; border-radius: 7px; }
+input {
+  font: 500 18px var(--body);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #3a47b0;
+  background: #0b1250;
+  color: #fff;
+}
+input:focus { outline: none; border-color: var(--gold); }
+.live { color: #7CFF8A; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5; }
+header, main, .scores, .app { position: relative; z-index: 2; }

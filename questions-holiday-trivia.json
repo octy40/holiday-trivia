@@ -1,0 +1,142 @@
+{
+  "title": "Holiday Jeopardy!",
+  "rounds": [
+    {
+      "name": "Jeopardy!",
+      "dailyDoubles": 1,
+      "categories": [
+        {
+          "name": "Christmas Movies",
+          "clues": [
+            { "value": 100, "clue": "In this 1990 film, 8-year-old Kevin McCallister defends his house from two burglars after his family leaves for Paris without him", "answer": "Home Alone" },
+            { "value": 200, "clue": "Will Ferrell plays Buddy, a human raised at the North Pole, in this 2003 comedy", "answer": "Elf" },
+            { "value": 300, "clue": "Ralphie's dream gift is an official Red Ryder BB gun in this 1983 film set in Indiana", "answer": "A Christmas Story" },
+            { "value": 400, "clue": "In this 1946 Frank Capra film, an angel shows George Bailey what Bedford Falls would be like without him", "answer": "It's a Wonderful Life" },
+            { "value": 500, "clue": "In 'Die Hard', John McClane battles Hans Gruber's crew inside this fictional Los Angeles skyscraper", "answer": "Nakatomi Plaza" }
+          ]
+        },
+        {
+          "name": "Carols & Songs",
+          "clues": [
+            { "value": 100, "clue": "Mariah Carey's 1994 holiday hit that climbs back up the charts every December", "answer": "All I Want for Christmas Is You" },
+            { "value": 200, "clue": "In 'The Twelve Days of Christmas', this many lords are a-leaping", "answer": "Ten" },
+            { "value": 300, "clue": "Bing Crosby's recording of this Irving Berlin song is often called the best-selling single of all time", "answer": "White Christmas" },
+            { "value": 400, "clue": "Originally 'Stille Nacht', this carol was first performed in an Austrian church in 1818", "answer": "Silent Night" },
+            { "value": 500, "clue": "James Lord Pierpont's 1857 song 'One Horse Open Sleigh' is better known by this title", "answer": "Jingle Bells" }
+          ]
+        },
+        {
+          "name": "Santa & Co.",
+          "clues": [
+            { "value": 100, "clue": "With his very shiny nose, this reindeer guides Santa's sleigh through the fog", "answer": "Rudolph" },
+            { "value": 200, "clue": "In 'A Visit from St. Nicholas', this reindeer is named right after Dasher", "answer": "Dancer" },
+            { "value": 300, "clue": "In the 1823 poem, two reindeer were called Dunder and Blixem. Today we call them Donner and this", "answer": "Blitzen" },
+            { "value": 400, "clue": "Santa Claus traces back to this 4th-century Greek bishop of Myra, known for secret gift-giving", "answer": "Saint Nicholas" },
+            { "value": 500, "clue": "This U.S.-Canadian air defense command tracks Santa's flight every Christmas Eve, a tradition started by a misprinted phone number in 1955", "answer": "NORAD" }
+          ]
+        },
+        {
+          "name": "Holidays Around the World",
+          "clues": [
+            { "value": 100, "clue": "This eight-night Jewish festival of lights celebrates the rededication of the Second Temple", "answer": "Hanukkah" },
+            { "value": 200, "clue": "Kwanzaa, first celebrated in 1966, runs from December 26 to January 1, which is this many days", "answer": "Seven" },
+            { "value": 300, "clue": "Starting December 16, Mexico's nine nights of these processions reenact Mary and Joseph's search for shelter", "answer": "Las Posadas" },
+            { "value": 400, "clue": "In Italian folklore, this kindly old witch brings gifts to children on the eve of Epiphany", "answer": "La Befana" },
+            { "value": 500, "clue": "Thanks to a 1974 marketing campaign, millions in Japan celebrate Christmas by eating from this fast-food chain", "answer": "KFC (Kentucky Fried Chicken)" }
+          ]
+        },
+        {
+          "name": "A Christmas Carol",
+          "clues": [
+            { "value": 100, "clue": "Ebenezer Scrooge's famous two-word dismissal of Christmas", "answer": "Bah! Humbug!" },
+            { "value": 200, "clue": "Scrooge's overworked, underpaid clerk", "answer": "Bob Cratchit" },
+            { "value": 300, "clue": "Bob's youngest son, who walks with a crutch", "answer": "Tiny Tim" },
+            { "value": 400, "clue": "Scrooge's late business partner, who visits him wrapped in chains", "answer": "Jacob Marley" },
+            { "value": 500, "clue": "Charles Dickens published 'A Christmas Carol' in this year, the same decade Queen Victoria married Prince Albert", "answer": "1843" }
+          ]
+        },
+        {
+          "name": "Holiday Eats",
+          "clues": [
+            { "value": 100, "clue": "Kids traditionally leave out milk and these for Santa", "answer": "Cookies" },
+            { "value": 200, "clue": "This creamy holiday drink is made from milk, cream, sugar and beaten eggs, often spiked with rum or bourbon", "answer": "Eggnog" },
+            { "value": 300, "clue": "This dense German fruit bread, dusted with powdered sugar, is a Christmas staple in Dresden", "answer": "Stollen" },
+            { "value": 400, "clue": "This tall, dome-shaped sweet bread with candied fruit comes from Milan", "answer": "Panettone" },
+            { "value": 500, "clue": "This British dessert, also called plum pudding, is often doused in brandy and set on fire", "answer": "Christmas pudding" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Double Jeopardy!",
+      "dailyDoubles": 2,
+      "categories": [
+        {
+          "name": "Holiday TV Specials",
+          "clues": [
+            { "value": 200, "clue": "In this 1965 special, Linus takes the stage to explain what Christmas is all about", "answer": "A Charlie Brown Christmas" },
+            { "value": 400, "clue": "Boris Karloff narrated this 1966 animated Dr. Seuss special", "answer": "How the Grinch Stole Christmas" },
+            { "value": 600, "clue": "This 1964 Rankin/Bass stop-motion special introduced the Island of Misfit Toys", "answer": "Rudolph the Red-Nosed Reindeer" },
+            { "value": 800, "clue": "In that 1964 special, this elf would rather be a dentist than make toys", "answer": "Hermey" },
+            { "value": 1000, "clue": "Fred Astaire narrates the origin of Santa as a mailman in this 1970 Rankin/Bass special", "answer": "Santa Claus Is Comin' to Town" }
+          ]
+        },
+        {
+          "name": "By the Numbers",
+          "clues": [
+            { "value": 200, "clue": "The number of reindeer named in 'A Visit from St. Nicholas'", "answer": "Eight" },
+            { "value": 400, "clue": "Not counting Marley, this many spirits visit Scrooge", "answer": "Three" },
+            { "value": 600, "clue": "Count every repeat and this is the total number of gifts given in 'The Twelve Days of Christmas'", "answer": "364" },
+            { "value": 800, "clue": "During World War I, British and German soldiers held an unofficial Christmas truce in this year", "answer": "1914" },
+            { "value": 1000, "clue": "Apollo 8's crew read from the Book of Genesis while orbiting the Moon on Christmas Eve of this year", "answer": "1968" }
+          ]
+        },
+        {
+          "name": "Toy Story",
+          "clues": [
+            { "value": 200, "clue": "This giggling Sesame Street plush caused shopping frenzies in 1996", "answer": "Tickle Me Elmo" },
+            { "value": 400, "clue": "These dolls came with adoption papers and caused store riots in 1983", "answer": "Cabbage Patch Kids" },
+            { "value": 600, "clue": "This Danish toy company's name comes from 'leg godt', meaning 'play well'", "answer": "LEGO" },
+            { "value": 800, "clue": "This owl-like electronic toy, a 1998 hit, seemed to learn English the longer you played with it", "answer": "Furby" },
+            { "value": 1000, "clue": "When first sold in 1952, this Hasbro toy came as just face parts that kids stuck into a real vegetable", "answer": "Mr. Potato Head" }
+          ]
+        },
+        {
+          "name": "Deck the Halls",
+          "clues": [
+            { "value": 200, "clue": "Queen Victoria's husband Prince Albert helped make this German tradition popular in England", "answer": "The Christmas tree" },
+            { "value": 400, "clue": "Thin, shiny metallic strands draped over tree branches to look like icicles", "answer": "Tinsel" },
+            { "value": 600, "clue": "Every year since 1947, this country has given London a Christmas tree for Trafalgar Square as thanks for WWII help", "answer": "Norway" },
+            { "value": 800, "clue": "The star atop the Rockefeller Center tree is made by this Austrian crystal company", "answer": "Swarovski" },
+            { "value": 1000, "clue": "The first electric Christmas tree lights were shown off in 1882 by Edward Johnson, a business partner of this inventor", "answer": "Thomas Edison" }
+          ]
+        },
+        {
+          "name": "Holiday Characters",
+          "clues": [
+            { "value": 200, "clue": "This green Dr. Seuss character's heart was two sizes too small", "answer": "The Grinch" },
+            { "value": 400, "clue": "The Grinch's loyal dog, who gets stuck pulling the sleigh", "answer": "Max" },
+            { "value": 600, "clue": "This little girl from Whoville catches the Grinch taking the family tree", "answer": "Cindy Lou Who" },
+            { "value": 800, "clue": "In 'The Polar Express', Santa gives the boy the first gift of Christmas: this item from the sleigh", "answer": "A bell (sleigh bell)" },
+            { "value": 1000, "clue": "In Tchaikovsky's 'The Nutcracker', this fairy rules the Land of Sweets", "answer": "The Sugar Plum Fairy" }
+          ]
+        },
+        {
+          "name": "Ring in the New Year",
+          "clues": [
+            { "value": 200, "clue": "Sung at midnight, this Robert Burns song's title means roughly 'for old times' sake'", "answer": "Auld Lang Syne" },
+            { "value": 400, "clue": "In Spain, people try to eat this many grapes at the stroke of midnight", "answer": "Twelve" },
+            { "value": 600, "clue": "The first ball dropped over Times Square to welcome this year", "answer": "1908 (dropped on New Year's Eve 1907)" },
+            { "value": 800, "clue": "This is the Scottish name for New Year's Eve and its celebrations", "answer": "Hogmanay" },
+            { "value": 1000, "clue": "January is named for this two-faced Roman god of beginnings and doorways", "answer": "Janus" }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Christmas History",
+    "clue": "In 1870, this U.S. president signed the law that made Christmas a federal holiday",
+    "answer": "Ulysses S. Grant"
+  }
+}

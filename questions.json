@@ -1,0 +1,166 @@
+{
+  "title": "Black Jeopardy!",
+  "rounds": [
+    {
+      "name": "Christmas Edition",
+      "dailyDoubles": 1,
+      "categories": [
+        {
+          "name": "Who Made the Mac & Cheese?",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "The dish everybody saves room for, but only if Grandma or that one auntie made it. Baked in the oven, never from a blue box.",
+              "answer": "Mac and cheese"
+            },
+            {
+              "value": 200,
+              "clue": "The side dish you don't touch at the potluck until you know exactly whose kitchen it came from.",
+              "answer": "Potato salad"
+            },
+            {
+              "value": 300,
+              "clue": "The greens have been on the stove since 6 a.m., and this smoked meat has been in the pot the whole time.",
+              "answer": "Smoked turkey or ham hocks"
+            },
+            {
+              "value": 400,
+              "clue": "The dessert pie that people keep calling pumpkin, and get corrected immediately.",
+              "answer": "Sweet potato pie"
+            },
+            {
+              "value": 500,
+              "clue": "Before you leave, you ask, 'Can I make a ___?' and wrap it in foil like it's going in a safe.",
+              "answer": "A plate (to-go plate)"
+            }
+          ]
+        },
+        {
+          "name": "Auntie Said What?",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "Auntie's first question when you walk in with no plus-one, before she even says hello.",
+              "answer": "\"So when are you getting married?\" (any version)"
+            },
+            {
+              "value": 200,
+              "clue": "Auntie looks you up and down and announces to the whole room that you did this since last Christmas.",
+              "answer": "Gained weight / \"got thick\""
+            },
+            {
+              "value": 300,
+              "clue": "You tell Auntie you work in tech, so before you can sit down she hands you this to fix.",
+              "answer": "Her phone (or printer, or TV remote)"
+            },
+            {
+              "value": 400,
+              "clue": "When every lamp in the living room is on during a December visit, your auntie will hit you with this question about her home's illumination",
+              "answer": "\"Why y'all got my house lit up like a Christmas tree?\""
+            },
+            {
+              "value": 500,
+              "clue": "No matter how many years you've been together, Auntie still calls your partner this two-word phrase.",
+              "answer": "\"Your little friend\""
+            }
+          ]
+        },
+        {
+          "name": "Grandma's House Rules",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "What Grandma yells when you stand in front of the open fridge too long.",
+              "answer": "\"Close my refrigerator! You're letting the cold out!\""
+            },
+            {
+              "value": 200,
+              "clue": "The blue cookie tin on Grandma's counter never has cookies in it. It's full of this.",
+              "answer": "Sewing supplies (needles, thread, buttons)"
+            },
+            {
+              "value": 300,
+              "clue": "The living room couch is protected by this, and your thighs will stick to it.",
+              "answer": "Plastic covers"
+            },
+            {
+              "value": 400,
+              "clue": "The room in Grandma's house with the good furniture and glass figurines that nobody is allowed to sit in.",
+              "answer": "The front room / living room"
+            },
+            {
+              "value": 500,
+              "clue": "Grandma asks this relative to bless the food, knowing the turkey will be cold before he says Amen.",
+              "answer": "The uncle who's a deacon or preacher"
+            }
+          ]
+        },
+        {
+          "name": "The Christmas Playlist",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "Donny Hathaway's 1970 song that starts playing at every family function the day after Thanksgiving.",
+              "answer": "This Christmas"
+            },
+            {
+              "value": 200,
+              "clue": "This Motown group's 'Silent Night' has the deep bass part that makes everybody in the kitchen try to hit the low note.",
+              "answer": "The Temptations"
+            },
+            {
+              "value": 300,
+              "clue": "On the Jackson 5's Christmas album, little Michael caught Mommy doing this.",
+              "answer": "Kissing Santa Claus"
+            },
+            {
+              "value": 400,
+              "clue": "Chuck Berry's 1958 song telling a reindeer to pick up the pace.",
+              "answer": "Run Rudolph Run"
+            },
+            {
+              "value": 500,
+              "clue": "Boyz II Men's 1993 holiday album had this fancy title.",
+              "answer": "Christmas Interpretations"
+            }
+          ]
+        },
+        {
+          "name": "Black Christmas Movies",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "In 'Friday After Next', Craig and Day-Day get robbed on Christmas Eve by a thief dressed as this.",
+              "answer": "Santa Claus"
+            },
+            {
+              "value": 200,
+              "clue": "In 'The Best Man Holiday', the whole crew reunites at the mansion of Lance, a star player in this sport.",
+              "answer": "Football"
+            },
+            {
+              "value": 300,
+              "clue": "In 'Almost Christmas', Danny Glover's widowed dad just wants his family to get along under one roof for this many days.",
+              "answer": "Five"
+            },
+            {
+              "value": 400,
+              "clue": "In this 1996 movie, Whitney Houston plays a choir director and Denzel Washington plays an angel.",
+              "answer": "The Preacher's Wife"
+            },
+            {
+              "value": 500,
+              "clue": "In 'The Best Man Holiday', broke writer Harper secretly plans to write a biography of this friend.",
+              "answer": "Lance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Black Christmas Movies",
+    "clue": "This 2007 movie with Regina King and Chris Brown has the same title as a Donny Hathaway classic.",
+    "answer": "This Christmas"
+  }
+}

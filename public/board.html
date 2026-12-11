@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeopardy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<style>
+  body { overflow: hidden; height: 100dvh; display: flex; flex-direction: column; }
+  body.host { overflow: auto; height: auto; min-height: 100dvh; }
+
+  header { display: flex; align-items: center; gap: 1.2vw; padding: 1vh 1.5vw; background: var(--navy); border-bottom: 3px solid var(--gold); }
+  header h1 { margin: 0; font-family: var(--display); font-size: clamp(18px, 2.6vw, 44px); color: var(--gold); letter-spacing: .04em; text-shadow: 3px 3px 0 #000; }
+  header .round { font-family: var(--display); font-size: clamp(14px, 1.6vw, 28px); color: #fff; opacity: .85; }
+  header .join { margin-left: auto; display: flex; align-items: center; gap: .8vw; font-family: var(--display); font-size: clamp(12px, 1.3vw, 24px); }
+  header .join img { height: clamp(44px, 7vh, 90px); background: #fff; border-radius: 6px; padding: 3px; }
+  header .join b { color: var(--gold); }
+
+  main { flex: 1; position: relative; padding: 1.2vh 1.2vw; min-height: 0; }
+  body.host main { min-height: 60vh; }
+
+  /* ----- board ----- */
+  .board { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.25fr repeat(5, 1fr); gap: .6vw; height: 100%; }
+  body.host .board { height: auto; grid-auto-rows: minmax(52px, auto); }
+  .cell { background: var(--blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: inset 0 0 0 2px rgba(0,0,0,.35), 0 4px 0 #000; position: relative; }
+  .cat { font-family: var(--display); font-size: clamp(12px, 1.7vw, 34px); text-transform: uppercase; line-height: 1.1; padding: .4em; color: #fff; text-shadow: 2px 2px 0 #000; }
+  .val { font-family: var(--display); font-size: clamp(18px, 3.6vw, 72px); color: var(--gold); text-shadow: 3px 3px 0 #000; }
+  .val.used { color: transparent; text-shadow: none; }
+  body.host .val:not(.used) { cursor: pointer; }
+  body.host .val:not(.used):hover { filter: brightness(1.25); }
+  .val .dd { position: absolute; top: 4px; right: 6px; font-size: 11px; color: #ff7a7a; text-shadow: none; font-family: var(--body); }
+
+  /* ----- clue overlay ----- */
+  .clue { position: absolute; inset: 1.2vh 1.2vw; background: var(--blue); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3vh 5vw; text-align: center; box-shadow: 0 0 0 4px #000, 0 0 60px rgba(0,0,0,.6); animation: zoom .35s ease-out; }
+  body.host .clue { position: relative; inset: auto; min-height: 50vh; }
+  @keyframes zoom { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .clue .meta { position: absolute; top: 2vh; left: 0; right: 0; font-family: var(--display); font-size: clamp(14px, 2vw, 36px); color: #fff; opacity: .9; text-transform: uppercase; }
+  .clue .meta b { color: var(--gold); }
+  .clue .text { font-family: var(--serif); font-size: clamp(20px, 4.2vw, 84px); line-height: 1.25; color: #fff; text-shadow: 3px 3px 0 #000; text-transform: uppercase; max-width: 90%; }
+  .clue .answer { margin-top: 3vh; font-family: var(--serif); font-size: clamp(18px, 3.2vw, 64px); color: var(--gold); text-shadow: 3px 3px 0 #000; animation: fade .4s; }
+  .clue .status { position: absolute; bottom: 3vh; left: 0; right: 0; font-family: var(--display); font-size: clamp(16px, 2.6vw, 52px); }
+  .status .live { color: #7CFF8A; animation: pulse 1s infinite; }
+  .status .who { display: inline-block; background: var(--red); color: #fff; padding: .15em .8em; border-radius: 999px; box-shadow: 0 4px 0 #000; animation: pop .3s; }
+  .status .locked { display: block; font-size: .55em; opacity: .75; margin-top: .4em; }
+  .result-good { color: #7CFF8A; } .result-bad { color: #ff7a7a; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  @keyframes pop { from { transform: scale(.4); } to { transform: scale(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .dd-splash { font-family: var(--display); font-size: clamp(40px, 10vw, 200px); color: var(--gold); text-shadow: 6px 6px 0 #000, 0 0 40px rgba(255,204,0,.6); animation: spin .9s ease-out; line-height: 1; }
+  @keyframes spin { from { transform: rotate(-720deg) scale(0); } to { transform: rotate(0) scale(1); } }
+  .sub { font-family: var(--display); font-size: clamp(16px, 2.6vw, 50px); margin-top: 2vh; }
+
+  /* ----- lobby ----- */
+  .lobby { height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 4vw; align-items: center; padding: 0 4vw; }
+  .lobby .qr { background: #fff; padding: 1.2vw; border-radius: 16px; box-shadow: 0 10px 0 #000; }
+  .lobby .qr img { width: min(32vw, 52vh); display: block; }
+  .lobby h2 { font-family: var(--display); font-size: clamp(28px, 4.5vw, 90px); margin: 0; color: var(--gold); text-shadow: 4px 4px 0 #000; line-height: 1.05; }
+  .lobby .url { font-family: var(--display); font-size: clamp(18px, 2.8vw, 56px); margin: 1.5vh 0 3vh; }
+  .lobby .count { font-family: var(--display); font-size: clamp(14px, 1.8vw, 34px); opacity: .85; margin-bottom: 1vh; }
+  .lobby .names { display: flex; flex-wrap: wrap; gap: .6vw; }
+  .lobby .names span { background: var(--blue); padding: .3em .8em; border-radius: 999px; font-family: var(--display); font-size: clamp(14px, 1.9vw, 36px); box-shadow: 0 3px 0 #000; animation: pop .3s; }
+  body.host .lobby { grid-template-columns: 1fr; padding: 0; }
+  body.host .lobby .qr { display: none; }
+
+  /* ----- scoreboard ----- */
+  .scores { display: flex; flex-wrap: wrap; justify-content: center; gap: .5vw; padding: .8vh 1vw 1.2vh; background: var(--navy); border-top: 3px solid var(--gold); }
+  .chip { background: var(--blue); border-radius: 8px; padding: .3em .9em; text-align: center; min-width: 8vw; box-shadow: 0 3px 0 #000; position: relative; transition: transform .2s; }
+  .chip .n { font-family: var(--display); font-size: clamp(12px, 1.35vw, 26px); white-space: nowrap; max-width: 14vw; overflow: hidden; text-overflow: ellipsis; }
+  .chip .s { font-family: var(--display); font-size: clamp(14px, 1.9vw, 36px); color: var(--gold); }
+  .chip .s.neg { color: #ff7a7a; }
+  .chip.off { opacity: .4; }
+  .chip.active { background: var(--red); transform: translateY(-6px); }
+  .chip.lead::before { content: "★"; position: absolute; top: -.55em; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: clamp(12px, 1.2vw, 22px); }
+  .chip .adj { display: none; }
+  body.host .chip .adj { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+  body.host .chip { min-width: 92px; }
+  body.host .chip .n { max-width: 120px; }
+
+  /* ----- final ----- */
+  .final { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2vh; }
+  .final .label { font-family: var(--display); font-size: clamp(18px, 2.4vw, 46px); color: #fff; opacity: .85; letter-spacing: .1em; }
+  .final .cat { font-size: clamp(30px, 6vw, 120px); color: var(--gold); }
+  .final .text { font-family: var(--serif); font-size: clamp(20px, 3.8vw, 76px); text-transform: uppercase; text-shadow: 3px 3px 0 #000; max-width: 88%; line-height: 1.25; }
+  .timerbar { width: 70%; height: 14px; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; }
+  .timerbar div { height: 100%; background: var(--gold); transition: width 1s linear; }
+  .ticks { display: flex; flex-wrap: wrap; gap: .5vw; justify-content: center; max-width: 85%; }
+  .ticks span { font-family: var(--display); font-size: clamp(13px, 1.6vw, 30px); background: rgba(255,255,255,.08); padding: .2em .7em; border-radius: 999px; }
+  .ticks span.done { background: #1f7a35; }
+  .revealcard { background: var(--blue); border-radius: 14px; padding: 3vh 4vw; min-width: 50%; box-shadow: 0 0 0 4px #000; animation: zoom .35s; }
+  .revealcard .who { font-family: var(--display); font-size: clamp(20px, 3vw, 60px); }
+  .revealcard .ans { font-family: var(--serif); font-size: clamp(22px, 4vw, 80px); color: var(--gold); margin: 1.5vh 0; text-shadow: 3px 3px 0 #000; min-height: 1.2em; }
+  .revealcard .wag { font-family: var(--display); font-size: clamp(16px, 2.4vw, 48px); }
+
+  .podium { display: flex; align-items: flex-end; gap: 2vw; margin-top: 3vh; }
+  .podium .p { background: var(--blue); border-radius: 12px 12px 0 0; width: 20vw; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 2vh; box-shadow: 0 0 0 4px #000; animation: rise .8s ease-out both; }
+  .podium .p .n { font-family: var(--display); font-size: clamp(18px, 2.6vw, 52px); }
+  .podium .p .s { font-family: var(--display); font-size: clamp(16px, 2.2vw, 44px); color: var(--gold); }
+  .podium .p .m { font-size: clamp(30px, 4vw, 80px); }
+  @keyframes rise { from { transform: translateY(100%); opacity: 0; } }
+
+  /* ----- host controls ----- */
+  #controls { display: none; }
+  body.host #controls { display: block; position: sticky; top: 0; z-index: 5; background: #0b1030; border-bottom: 2px solid var(--gold); padding: 10px 12px; }
+  #controls .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #controls .info { font-size: 15px; margin-bottom: 8px; }
+  #controls .ans { font-family: var(--serif); color: var(--gold); font-size: 18px; margin: 4px 0 8px; }
+  #controls .ans.blur { filter: blur(8px); cursor: pointer; user-select: none; }
+  #controls input[type=number] { width: 110px; }
+  .hint { font-size: 13px; opacity: .7; }
+  body.host header .join { display: none; }
+  body.host .scores { position: static; }
+
+  /* ----- sound gate & snow ----- */
+  #gate { position: fixed; inset: 0; background: rgba(4,6,40,.92); display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 50; cursor: pointer; text-align: center; padding: 20px; }
+  #gate h2 { font-family: var(--display); color: var(--gold); font-size: clamp(28px, 5vw, 80px); margin: 0; }
+  #gate p { font-size: clamp(14px, 1.6vw, 26px); opacity: .85; }
+  #toast { position: fixed; left: 50%; bottom: 14vh; transform: translateX(-50%); background: var(--red); padding: .5em 1.2em; border-radius: 999px; font-family: var(--display); font-size: clamp(16px, 2vw, 36px); box-shadow: 0 4px 0 #000; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 40; }
+  #toast.show { opacity: 1; }
+  #err { display: none; background: var(--red); padding: 10px 14px; font-weight: 600; }
+
+  @media (max-width: 700px) {
+    body.host .board { gap: 4px; }
+    body.host .cat { font-size: 11px; padding: 4px 2px; }
+    body.host .val { font-size: 18px; }
+    body.host main { padding: 8px; }
+    body.host .clue { padding: 40px 16px 70px; }
+    body.host .clue .text { font-size: 20px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="controls"></div>
+<header>
+  <h1 id="title">JEOPARDY!</h1>
+  <div class="round" id="round"></div>
+  <div class="join" id="join"></div>
+</header>
+<main id="main"></main>
+<div class="scores" id="scores"></div>
+<div id="toast"></div>
+<canvas id="snow"></canvas>
+<div id="gate"><h2 id="gateTitle">Jeopardy!</h2><p>Click anywhere to turn on sound and go fullscreen.</p></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/sfx.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const IS_HOST = location.pathname.startsWith('/host');
+if (IS_HOST) document.body.classList.add('host');
+const socket = io({ auth: IS_HOST ? { role: 'host', key: params.get('key') } : { role: 'tv' } });
+let S = null;
+let hideAnswers = false;
+try { hideAnswers = localStorage.getItem('hideAnswers') === '1'; } catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString();
+const pname = (id) => (S.players.find((p) => p.id === id) || {}).name || '???';
+const send = (ev, data) => socket.emit(ev, data || {});
+
+// Sound gate (TV only; host phone stays silent unless ?sound=1)
+const wantSound = !IS_HOST || params.get('sound') === '1';
+if (!wantSound) $('gate').remove();
+else $('gate').addEventListener('click', () => {
+  SFX.unlock();
+  if (!IS_HOST && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  $('gate').remove();
+});
+
+socket.on('authError', (m) => { $('err').style.display = 'block'; $('err').textContent = m; });
+socket.on('state', (s) => { S = s; render(); });
+socket.on('fx', (f) => {
+  if (wantSound) SFX.play(f.type);
+  if (f.type === 'join' && S && S.phase !== 'lobby') toast(`${esc(f.name)} joined!`);
+});
+
+let toastT;
+function toast(html) {
+  const t = $('toast');
+  t.innerHTML = html;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function render() {
+  if (!S) return;
+  document.title = S.title;
+  const gt = $('gateTitle'); if (gt) gt.textContent = S.title;
+  $('title').textContent = S.title.toUpperCase();
+  $('round').textContent = S.phase === 'lobby' ? 'Join the game!' : S.phase === 'final' || S.phase === 'gameover' ? 'Final Jeopardy!' : S.roundName;
+  $('join').innerHTML = S.phase === 'lobby' ? '' : `<div>Join at<br><b>${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</b></div><img src="/qr.svg" alt="">`;
+  renderMain();
+  renderScores();
+  if (IS_HOST) renderControls();
+}
+
+function renderMain() {
+  const m = $('main');
+  if (S.phase === 'lobby') {
+    m.innerHTML = `<div class="lobby">
+      <div class="qr"><img src="/qr.svg" alt="Join QR"></div>
+      <div>
+        <h2>Scan to play!</h2>
+        <div class="url">or go to <span style="color:var(--gold)">${esc(S.joinUrl.replace(/^https?:\/\//, ''))}</span></div>
+        <div class="count">${S.players.length} / ${S.maxPlayers} players</div>
+        <div class="names">${S.players.map((p) => `<span>${esc(p.name)}</span>`).join('')}</div>
+      </div></div>`;
+    return;
+  }
+  if (S.phase === 'final' || S.phase === 'gameover') return renderFinal(m);
+
+  const cur = S.current;
+  if (!cur) {
+    m.innerHTML = `<div class="board" style="grid-template-columns:repeat(${S.board.length},1fr)">${S.board.map((c) => `<div class="cell cat">${esc(c.name)}</div>`).join('')}${
+      [0, 1, 2, 3, 4].map((i) => S.board.map((cat, c) => {
+        const q = cat.clues[i];
+        if (!q) return '<div class="cell"></div>';
+        return `<div class="cell val ${q.used ? 'used' : ''}" data-c="${c}" data-i="${i}">${money(q.value)}${IS_HOST && q.dd && !q.used ? '<span class="dd">DD</span>' : ''}</div>`;
+      }).join('')).join('')}</div>`;
+    if (IS_HOST) m.querySelectorAll('.val:not(.used)').forEach((el) => el.onclick = () => send('selectClue', { c: +el.dataset.c, i: +el.dataset.i }));
+    return;
+  }
+
+  const meta = `<div class="meta">${esc(cur.category)} &middot; <b>${cur.dd && cur.wager ? 'Wager ' + money(cur.wager) : money(cur.value)}</b></div>`;
+  if (cur.status === 'ddpick' || cur.status === 'ddwager') {
+    m.innerHTML = `<div class="clue">${meta}<div class="dd-splash">DAILY<br>DOUBLE!</div>
+      <div class="sub">${cur.ddPlayer ? `${esc(pname(cur.ddPlayer))} is placing a wager…` : 'Who picked this one?'}</div></div>`;
+    return;
+  }
+
+  let status = '';
+  const locked = cur.lockedOut.length ? `<span class="locked">Locked out: ${cur.lockedOut.map((id) => esc(pname(id))).join(', ')}</span>` : '';
+  const last = cur.lastResult;
+  if (cur.status === 'reading') status = `<span style="opacity:.8">Get ready to buzz…</span>${locked}`;
+  else if (cur.status === 'open') status = `${last && !last.correct ? `<span class="result-bad">✗ ${esc(pname(last.id))} &minus;${money(last.amount)}</span> &nbsp; ` : ''}<span class="live">BUZZERS OPEN!</span>${locked}`;
+  else if (cur.status === 'answering') status = `<span class="who">${esc(pname(cur.buzzedId))}</span>${locked}`;
+  else if (cur.status === 'revealed') status = last ? `<span class="${last.correct ? 'result-good' : 'result-bad'}">${last.correct ? '✓' : '✗'} ${esc(pname(last.id))} ${last.correct ? '+' : '&minus;'}${money(last.amount)}</span>` : '<span style="opacity:.8">Nobody got it</span>';
+
+  const len = (cur.clue || '').length;
+  const fit = len > 120 ? 'style="font-size:clamp(18px,3.2vw,64px)"' : len > 90 ? 'style="font-size:clamp(18px,3.7vw,74px)"' : '';
+  m.innerHTML = `<div class="clue">${meta}<div class="text" ${fit}>${esc(cur.clue)}</div>
+    ${cur.status === 'revealed' && cur.answer ? `<div class="answer">${esc(cur.answer)}</div>` : ''}
+    <div class="status">${status}</div></div>`;
+}
+
+function renderFinal(m) {
+  const f = S.final;
+  if (!f) { m.innerHTML = ''; return; }
+  if (S.phase === 'gameover') {
+    const top = S.players.slice().sort((a, b) => b.score - a.score).slice(0, 3);
+    const order = [top[1], top[0], top[2]].filter(Boolean);
+    const h = { 0: '34vh', 1: '27vh', 2: '22vh' };
+    m.innerHTML = `<div class="final"><div class="label">THE CORRECT RESPONSE: <span style="color:var(--gold)">${esc(f.answer)}</span></div>
+      <div class="dd-splash" style="font-size:clamp(36px,6vw,120px)">🏆 ${esc(top[0] ? top[0].name : '')} WINS!</div>
+      <div class="podium">${order.map((p) => { const rank = top.indexOf(p); return `<div class="p" style="height:${IS_HOST ? 'auto' : h[rank]};min-height:120px;animation-delay:${(2 - rank) * .3}s"><div class="m">${['🥇', '🥈', '🥉'][rank]}</div><div class="n">${esc(p.name)}</div><div class="s">${money(p.score)}</div></div>`; }).join('')}</div></div>`;
+    return;
+  }
+  if (f.status === 'wager') {
+    m.innerHTML = `<div class="final"><div class="label">FINAL JEOPARDY! CATEGORY</div><div class="cat dd-splash" style="font-size:clamp(30px,6vw,120px)">${esc(f.category)}</div>
+      <div class="sub">Enter your wager on your phone</div>
+      <div class="ticks">${f.eligible.map((id) => `<span class="${f.wagered.includes(id) ? 'done' : ''}">${f.wagered.includes(id) ? '✓ ' : ''}${esc(pname(id))}</span>`).join('')}</div></div>`;
+    return;
+  }
+  if (f.status === 'answer') {
+    m.innerHTML = `<div class="final"><div class="label">${esc(f.category)}</div><div class="text">${esc(f.clue)}</div>
+      <div class="timerbar"><div id="fbar"></div></div>
+      <div class="ticks">${f.eligible.map((id) => `<span class="${f.answered.includes(id) ? 'done' : ''}">${f.answered.includes(id) ? '✓ ' : ''}${esc(pname(id))}</span>`).join('')}</div></div>`;
+    tickFinal();
+    return;
+  }
+  // judging
+  const r = f.revealed[f.revealed.length - 1];
+  m.innerHTML = `<div class="final"><div class="label">${esc(f.category)}</div><div class="text" style="font-size:clamp(16px,2.4vw,46px)">${esc(f.clue)}</div>
+    ${r ? `<div class="revealcard"><div class="who">${esc(pname(r.id))} wrote:</div><div class="ans">${esc(r.answer || '(no answer)')}</div>
+      ${r.correct === undefined || r.correct === null ? '<div class="wag" style="opacity:.6">…</div>' : `<div class="wag ${r.correct ? 'result-good' : 'result-bad'}">${r.correct ? '✓ Correct! +' : '✗ Wrong! &minus;'}${money(r.wager)}</div>`}</div>`
+    : '<div class="sub">Time\'s up! Let\'s see the responses…</div>'}</div>`;
+}
+
+let finalTick;
+function tickFinal() {
+  clearInterval(finalTick);
+  const upd = () => {
+    const bar = $('fbar');
+    if (!bar || !S.final || !S.final.deadline) return clearInterval(finalTick);
+    const left = Math.max(0, S.final.deadline - Date.now());
+    bar.style.width = (left / (S.final.seconds * 1000) * 100).toFixed(1) + '%';
+    if (IS_HOST) { const t = $('fleft'); if (t) t.textContent = Math.ceil(left / 1000) + 's left'; }
+  };
+  upd();
+  finalTick = setInterval(upd, 500);
+}
+
+function renderScores() {
+  const lead = Math.max(...S.players.map((p) => p.score), 1);
+  const active = S.current && (S.current.buzzedId || S.current.ddPlayer);
+  const step = S.current ? (S.current.dd && S.current.wager ? S.current.wager : S.current.value) : 100;
+  $('scores').innerHTML = S.phase === 'lobby' && !IS_HOST ? '' : S.players.map((p) => `
+    <div class="chip ${p.connected ? '' : 'off'} ${p.id === active ? 'active' : ''} ${p.score === lead && p.score > 0 ? 'lead' : ''}">
+      <div class="n">${esc(p.name)}</div><div class="s ${p.score < 0 ? 'neg' : ''}">${money(p.score)}</div>
+      <div class="adj">
+        <button class="sm" data-adj="${p.id}" data-d="${-step}">&minus;${step}</button>
+        <button class="sm" data-adj="${p.id}" data-d="${step}">+${step}</button>
+        ${S.phase === 'lobby' ? `<button class="sm danger" data-rm="${p.id}">✕</button>` : ''}
+      </div></div>`).join('');
+  if (IS_HOST) {
+    $('scores').querySelectorAll('[data-adj]').forEach((b) => b.onclick = () => send('adjustScore', { id: b.dataset.adj, delta: +b.dataset.d }));
+    $('scores').querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { if (confirm('Remove this player?')) send('removePlayer', { id: b.dataset.rm }); });
+  }
+}
+
+function ansLine(text) {
+  return `<div class="ans ${hideAnswers ? 'blur' : ''}" id="ansline" title="Tap to peek">${esc(text)}</div>`;
+}
+
+function renderControls() {
+  const c = $('controls');
+  const cur = S.current;
+  const f = S.final;
+  let h = '';
+  const toggle = `<label class="hint" style="margin-left:auto"><input type="checkbox" id="hideAns" ${hideAnswers ? 'checked' : ''}> Blur answers (if this screen is on the TV)</label>`;
+
+  if (S.phase === 'lobby') {
+    h = `<div class="info"><b>${S.players.length}</b> player(s) joined. Players go to <b>${esc(S.joinUrl)}</b> or scan the QR on the TV.</div>
+      <div class="row"><button class="go" data-a="startGame" ${S.players.length ? '' : 'disabled'}>Start game ▶</button>${toggle}</div>`;
+  } else if (S.phase === 'board' && !cur) {
+    h = `<div class="info">${S.roundDone ? '<b>Round complete!</b> ' : ''}Tap a dollar value to open a clue.${S.lastCorrect ? ` <b>${esc(pname(S.lastCorrect))}</b> has control.` : ''}</div>
+      <div class="row">
+        <button class="${S.roundDone ? 'go' : ''}" data-a="nextRound" data-confirm="${S.roundDone ? '' : 'Clues are left on the board. Skip ahead anyway?'}">${S.roundIndex < S.roundCount - 1 ? 'Next round: ' + esc(nextRoundName()) + ' ▶' : 'Final Jeopardy ▶'}</button>
+        ${S.roundIndex < S.roundCount - 1 ? `<button data-a="startFinal" data-confirm="Jump straight to Final Jeopardy?">Skip to Final</button>` : ''}
+        <button class="danger" data-a="resetKeep" data-confirm="Restart the game with the same players (scores reset)?">Restart</button>
+        ${toggle}</div>`;
+  } else if (cur) {
+    const head = `<div class="info">${esc(cur.category)} · ${cur.dd ? `<b>DAILY DOUBLE</b>${cur.wager ? ' · wager ' + money(cur.wager) : ''}` : money(cur.value)}</div>${ansLine('Answer: ' + cur.answer)}`;
+    if (cur.status === 'ddpick' || cur.status === 'ddwager') {
+      const p = cur.ddPlayer;
+      h = `${head}<div class="info">${p ? `<b>${esc(pname(p))}</b> is wagering on their phone (max ${money(cur.ddMax)}). Or enter it here:` : 'Who chose this clue?'}</div>
+        <div class="row">${S.players.map((x) => `<button class="sm ${x.id === p ? 'go' : ''}" data-dd="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+        ${p ? `<div class="row" style="margin-top:8px"><input type="number" id="ddw" min="5" max="${cur.ddMax}" step="100" placeholder="Wager"><button class="go" id="ddset">Set wager</button><button class="sm" data-a="cancelClue">Back to board</button></div>` : '<div class="row" style="margin-top:8px"><button class="sm" data-a="cancelClue">Back to board</button></div>'}`;
+    } else if (cur.status === 'reading') {
+      h = `${head}<div class="row"><button class="go big" data-a="openBuzzers">Open buzzers 🔔</button><button data-a="reveal">Reveal answer</button>${cur.lockedOut.length ? '' : '<button class="sm" data-a="cancelClue">Back to board</button>'}</div>
+        <div class="hint" style="margin-top:6px">Read the clue out loud, then open the buzzers.</div>`;
+    } else if (cur.status === 'open') {
+      h = `${head}<div class="row"><span class="live" style="font-weight:700">Waiting for a buzz…</span><button data-a="reveal">Nobody? Reveal answer</button></div>`;
+    } else if (cur.status === 'answering') {
+      h = `${head}<div class="info" style="font-size:20px"><b>${esc(pname(cur.buzzedId))}</b> ${cur.dd ? 'is answering' : 'buzzed in!'}</div>
+        <div class="row"><button class="go big" data-j="1">✓ Correct</button><button class="danger big" data-j="0">✗ Wrong</button></div>`;
+    } else if (cur.status === 'revealed') {
+      h = `${head}<div class="row"><button class="go big" data-a="closeClue">Back to board ▶</button></div>`;
+    }
+  } else if (S.phase === 'final' && f) {
+    h = `<div class="info">FINAL: ${esc(f.category)}</div>${ansLine('Answer: ' + f.answer)}`;
+    if (f.status === 'wager') {
+      h += `<div class="info">${f.wagered.length} / ${f.eligible.length} wagers in. ${f.eligible.length < S.players.length ? 'Players at $0 or below sit this one out.' : ''}</div>
+        <div class="row"><button class="go big" data-a="finalShowClue" ${f.wagered.length < f.eligible.length ? 'data-confirm="Not everyone has wagered (they will wager $0). Show the clue?"' : ''}>Show the clue ▶</button></div>`;
+    } else if (f.status === 'answer') {
+      h += `<div class="info">${f.answered.length} / ${f.eligible.length} answers in · <span id="fleft"></span></div>
+        <div class="row"><button data-a="finalClose">Close answers now</button></div>`;
+      tickFinal();
+    } else if (f.status === 'judging') {
+      const id = f.revealOrder[f.revealIdx];
+      if (f.revealIdx < 0) h += `<div class="row"><button class="go big" data-a="finalNext">Reveal first response ▶</button></div>`;
+      else {
+        const judged = f.judged[id] !== undefined;
+        h += `<div class="info"><b>${esc(pname(id))}</b> wrote "<b>${esc(f.answers[id] || '')}</b>" · wager ${money(f.wagers[id] || 0)}</div>
+          <div class="row">${judged ? `<button class="go big" data-a="finalNext">${f.revealIdx < f.revealOrder.length - 1 ? 'Next response ▶' : 'Show winner 🏆'}</button>`
+            : '<button class="go big" data-fj="1">✓ Correct</button><button class="danger big" data-fj="0">✗ Wrong</button>'}</div>`;
+      }
+    }
+  } else if (S.phase === 'gameover') {
+    h = `<div class="info">Game over!</div><div class="row"><button class="go" data-a="resetKeep" data-confirm="Start a new game with the same players?">Play again (same players)</button><button class="danger" data-a="resetAll" data-confirm="Clear everyone and start over?">New game, new players</button></div>`;
+  }
+  c.innerHTML = h;
+
+  c.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => {
+    if (b.dataset.confirm && !confirm(b.dataset.confirm)) return;
+    const a = b.dataset.a;
+    if (a === 'resetKeep') send('resetGame', { keepPlayers: true });
+    else if (a === 'resetAll') send('resetGame', { keepPlayers: false });
+    else send(a);
+  });
+  c.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => send('judge', { correct: b.dataset.j === '1' }));
+  c.querySelectorAll('[data-fj]').forEach((b) => b.onclick = () => send('finalJudge', { correct: b.dataset.fj === '1' }));
+  c.querySelectorAll('[data-dd]').forEach((b) => b.onclick = () => send('ddPick', { id: b.dataset.dd }));
+  const ddset = $('ddset');
+  if (ddset) ddset.onclick = () => send('ddWagerHost', { amount: +$('ddw').value });
+  const al = $('ansline');
+  if (al) al.onclick = () => al.classList.toggle('blur');
+  const hb = $('hideAns');
+  if (hb) hb.onchange = () => { hideAnswers = hb.checked; try { localStorage.setItem('hideAnswers', hideAnswers ? '1' : '0'); } catch (e) {} render(); };
+}
+
+function nextRoundName() { return S.nextRoundName || 'Final'; }
+</script>
+<script src="/snow.js"></script>
+</body>
+</html>
