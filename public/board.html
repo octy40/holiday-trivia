@@ -171,7 +171,13 @@ else $('gate').addEventListener('click', () => {
   $('gate').remove();
 });
 
-socket.on('authError', (m) => { $('err').style.display = 'block'; $('err').textContent = m; });
+socket.on('authError', (m) => {
+  const e = $('err');
+  e.style.display = 'block';
+  e.innerHTML = '<div></div><form id="keyForm" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><input id="keyIn" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Host key" style="width:140px"><button class="go">Try again</button></form>';
+  e.firstChild.textContent = m;
+  $('keyForm').onsubmit = (ev) => { ev.preventDefault(); location.href = '/host?key=' + encodeURIComponent($('keyIn').value.trim()); };
+});
 socket.on('state', (s) => { S = s; render(); });
 socket.on('fx', (f) => {
   if (wantSound) SFX.play(f.type);

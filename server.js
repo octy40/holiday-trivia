@@ -12,7 +12,9 @@ const { Server } = require('socket.io');
 
 const PORT = Number(process.env.PORT) || 3000;
 const MAX_PLAYERS = Number(process.env.MAX_PLAYERS) || 15;
-const HOST_KEY = process.env.HOST_KEY || String(Math.floor(1000 + Math.random() * 9000));
+// Trim so a stray space or quotes in the environment variable can't break the key.
+const HOST_KEY = String(process.env.HOST_KEY || '').trim().replace(/^["']|["']$/g, '') || String(Math.floor(1000 + Math.random() * 9000));
+const HOST_KEY_IS_RANDOM = !String(process.env.HOST_KEY || '').trim();
 const QUESTIONS_FILE = path.resolve(process.argv[2] || path.join(__dirname, 'questions.json'));
 const SAVE_FILE = path.join(__dirname, 'game-state.json');
 const FINAL_SECONDS = Number(process.env.FINAL_SECONDS) || 45;
@@ -287,10 +289,12 @@ function closeFinalAnswers() {
 // ---------- sockets ----------
 io.on('connection', (socket) => {
   const auth = socket.handshake.auth || {};
-  const isHost = auth.role === 'host' && String(auth.key) === HOST_KEY;
+  const isHost = auth.role === 'host' && String(auth.key || '').trim().toLowerCase() === HOST_KEY.toLowerCase();
 
   if (auth.role === 'host' && !isHost) {
-    socket.emit('authError', 'Wrong host key. Check the terminal where the server is running.');
+    socket.emit('authError', HOST_KEY_IS_RANDOM
+      ? 'Wrong host key. No HOST_KEY is set on the server, so it made a random one that changes on every restart. Set HOST_KEY in your hosting settings, or find "Host key" in the server logs.'
+      : 'Wrong host key. Use the HOST_KEY value set on the server.');
   }
 
   socket.join(isHost ? 'hosts' : 'public');
