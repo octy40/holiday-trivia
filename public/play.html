@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#02052e">
-<title>Jeopardy: Play</title>
+<title>Black Jeopardy Christmas Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/common.css">
@@ -20,6 +20,7 @@
   .top .score.neg { color: #ff7a7a; }
   .body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding: 20px 0; }
   h1 { font-family: var(--display); color: var(--gold); font-size: 40px; margin: 0; text-shadow: 3px 3px 0 #000; line-height: 1.05; }
+  .subtitle { font-family: var(--display); font-size: 26px; color: #fff; letter-spacing: .04em; margin-top: -8px; }
   .msg { font-family: var(--display); font-size: 26px; line-height: 1.2; }
   .small { font-size: 15px; opacity: .75; max-width: 320px; }
   .clue { font-family: var(--serif); font-size: 17px; line-height: 1.4; background: var(--blue); padding: 14px 16px; border-radius: 12px; text-transform: uppercase; max-width: 420px; }
@@ -130,7 +131,7 @@ function render() {
     $('top').style.display = 'none';
     const full = S.players.length >= S.maxPlayers;
     setView('join:' + joinError + full, `
-      <h1>${esc(S.title)}</h1>
+      <h1>${esc(S.title)}</h1>${S.subtitle ? `<div class="subtitle">${esc(S.subtitle)}</div>` : ""}
       <form id="jf">
         <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" value="${esc(store.get('jeopardyName') || '')}">
         <button class="go" ${full ? 'disabled' : ''}>Join game</button>

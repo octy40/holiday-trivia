@@ -167,6 +167,7 @@ function publicState(forHost) {
 
   return {
     title: questions.title || 'Jeopardy!',
+    subtitle: questions.subtitle || '',
     phase: state.phase,
     roundIndex: r,
     roundName: rd.name,
